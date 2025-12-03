@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề tài 16: Phân loại ảnh tài liệu hóa đơn</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Đề tài 16: Phân loại ảnh tài liệu hóa đơn</h1>
+            <p>theo 10 template hóa đơn cho trước</p>
+        </div>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <h3>Kéo thả ảnh hóa đơn vào đây</h3>
+                    <p>hoặc <span class="browse-link">chọn file</span> từ máy tính</p>
+                    <p class="file-types">Hỗ trợ: JPG, PNG, PDF (tối đa 10MB)</p>
+                </div>
+                <input type="file" id="fileInput" accept="image/*,.pdf" multiple>
+            </div>
+
+            <div class="status-section" id="statusSection" style="display: none;">
+                <div class="status-card">
+                    <div class="status-icon">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <div class="status-content">
+                        <h3 id="statusTitle">Đang phân tích ảnh...</h3>
+                        <p id="statusMessage">Vui lòng chờ AI xử lý ảnh hóa đơn của bạn</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <h3>Kết quả phân tích</h3>
+                    </div>
+                    <div class="result-content" id="resultContent">
+                        <!-- Kết quả sẽ được hiển thị ở đây -->
+                    </div>
+                    <button class="btn-secondary" onclick="resetUpload()">
+                        <i class="fas fa-upload"></i>
+                        Phân tích ảnh khác
+                    </button>
+                </div>
+            </div>
+
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-card">
+                    <div class="error-header">
+                        <i class="fas fa-exclamation-triangle error-icon"></i>
+                        <h3>Lỗi xử lý</h3>
+                    </div>
+                    <div class="error-content" id="errorContent">
+                        <!-- Thông báo lỗi sẽ được hiển thị ở đây -->
+                    </div>
+                    <button class="btn-secondary" onclick="resetUpload()">
+                        <i class="fas fa-redo"></i>
+                        Thử lại
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Powered by AI Technology - Hoàng Thị Kim Ngân</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
